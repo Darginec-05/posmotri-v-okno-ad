@@ -9,6 +9,8 @@ html {
 }
 
 .page {
+  display: grid;
+  place-items: center;
   inline-size: 1200px;
   block-size: 100%;
   margin: auto;
@@ -50,11 +52,6 @@ ol {
   background-color: #D9D9D9;
 }
 
-.page {
-  display: grid;
-  place-items: center;
-}
-
 .content {
   display: grid;
   grid-template-columns: 711px 399px;
@@ -93,19 +90,26 @@ ol {
   color: #545050;
 }
 
+.content__list-container,
+.content__list {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+}
+
 .content__list-container {
   position: relative;
   height: 298px;
+  padding-block: 2px;
   overflow: auto;
 }
 
-.content__list-item:not(:last-child) {
-  margin-bottom: 30px;
+.content__list-item {
+  padding: 0 3px;
 }
 
 .content__card-link {
   display: block;
-  margin: 2px;
   color: inherit;
   text-decoration: none;
 }
@@ -155,6 +159,7 @@ ol {
 
 .content__video-card-thumbnail {
   flex: none;
+  min-width: 194px;
   width: 194px;
   height: 103px;
   object-fit: cover;
@@ -216,12 +221,14 @@ ol {
   width: 19px;
   height: 19px;
   place-items: center;
+  padding: 1px;
   border: 1px solid currentColor;
 }
 
 .search-form__checkbox:checked + .search-form__pseudo-checkbox::before {
-  width: 15px;
-  height: 15px;
+  display: block;
+  width: 100%;
+  height: 100%;
   background-color: currentColor;
   content: '';
 }
@@ -243,7 +250,8 @@ ol {
 
 .more-button {
   width: calc(100% - 4px);
-  margin: 30px 2px 2px;
+  flex: none;
+  margin: 0 2px 2px;
 }
 
 .button:focus,
